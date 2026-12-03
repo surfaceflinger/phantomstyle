@@ -6,6 +6,11 @@
 
 [More screenshots](https://github.com/randrew/phantomstyle/wiki/Comparison-Screenshots)
 
+**This is a Qt 6 port of PhantomStyle.** It is based on
+[randrew/phantomstyle](https://github.com/randrew/phantomstyle) at commit
+`309c97a` and keeps the original look, with a few targeted improvements listed
+in [Changes in this fork](#changes-in-this-fork).
+
 ## Phantom Style
 
 Phantom is a QStyle for Qt which began as an overhaul of QFusionStyle. Similar
@@ -16,6 +21,7 @@ it has many fixes, objective improvements, and subjective improvements:
 
 * [Usage](#usage)
 * [Compatibility](#compatibility)
+* [Changes in this fork](#changes-in-this-fork)
 * [Changes from QFusionStyle](#changes-from-qfusionstyle)
 * [License](#license)
 * [TODO](#todo)
@@ -35,12 +41,36 @@ A style plugin is available: [phantomstyleplugin.pro](src/styleplugin/phantomsty
 
 ## Compatibility
 
-Tested on Qt 5.9 and later, but should work on earlier versions as well. Builds
-with MSVC (tested with 2017), GCC and clang.
+This fork is ported to Qt 6 and tested with Qt 6.12 on Linux. The upstream
+project supported Qt 5.9 and later.
 
 Uses `auto` from C++11, so C++11 is needed. C++14 and later are not needed.
 
+## Changes in this fork
+
+This fork is based on upstream PhantomStyle commit `309c97a` and ports it to
+Qt 6. The port itself only contains compatibility changes; the painting code is
+unchanged.
+
+The fork adds a small set of visual fixes on top:
+
+* Selected tabs get a highlight stripe along their outer edge.
+* Item-view grid lines are lighter and more readable in dark palettes.
+* Checkbox and radio button borders are lighter and more visible in dark
+  palettes.
+
+The original scrollbars, sliders, push buttons, menu layout and tree-view
+metrics are kept unchanged.
+
+The Qt 6 compatibility changes are based on
+[cristianadam/phantomstyle](https://github.com/cristianadam/phantomstyle). The
+tab stripe and the dark-palette grid and border tweaks are also adapted from
+that fork.
+
 ## Changes from QFusionStyle
+
+The following is the upstream PhantomStyle change list and still applies to
+this port.
 
 * Fixed many code and logic errors: unaligned reads/writes, dead and
   unreachable code paths, redundant allocations, unused variables.
