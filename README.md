@@ -39,6 +39,27 @@ the environment or anything else.
 
 A style plugin is available: [phantomstyleplugin.pro](src/styleplugin/phantomstyleplugin.pro)
 
+### Nix flake
+
+The flake exposes the Qt 6 style plugin and a Home Manager module:
+
+```nix
+inputs.phantomstyle.url = "github:surfaceflinger/phantomstyle";
+
+# in a Home Manager configuration
+imports = [ inputs.phantomstyle.homeModules.default ];
+```
+
+Importing the module installs the plugin, enables Qt configuration if needed,
+and sets `qt.style.name` to `phantom`. It leaves the platform theme alone, so
+it can be used together with stylix and qt6ct.
+
+The package can also be built directly:
+
+```sh
+nix build github:surfaceflinger/phantomstyle#phantomstyle
+```
+
 ## Compatibility
 
 This fork is ported to Qt 6 and tested with Qt 6.12 on Linux. The upstream
