@@ -276,6 +276,7 @@ enum SwatchColor {
   S_highlightedText,
   S_scrollbarGutter,
   S_window_outline,
+  S_window_outline_dark_visible,
   S_window_specular,
   S_window_divider,
   S_window_lighter,
@@ -377,6 +378,9 @@ Q_NEVER_INLINE void PhSwatch::loadFromQPalette(const QPalette& pal) {
   colors[S_window_specular] =
       isEnabled ? Dc::specularOf(colors[S_window]) : colors[S_window];
   colors[S_window_divider] = Dc::dividerColor(colors[S_window]);
+  colors[S_window_outline_dark_visible] =
+      isLight ? colors[S_window_outline]
+              : Dc::adjustLightness(colors[S_window], 0.15);
   colors[S_window_lighter] = Dc::lightShadeOf(colors[S_window]);
   colors[S_window_darker] = Dc::darkShadeOf(colors[S_window]);
   colors[S_button_specular] =
@@ -1764,7 +1768,7 @@ void PhantomStyle::drawPrimitive(PrimitiveElement elem,
     bool isEnabled = option->state & State_Enabled;
     bool isPressed = state & State_Sunken;
     Swatchy outlineColor =
-        isHighlighted ? S_highlight_outline : S_window_outline;
+        isHighlighted ? S_highlight_outline : S_window_outline_dark_visible;
     Swatchy bgFillColor = isPressed ? S_highlight : S_base;
     Swatchy fgColor = isFlat ? S_windowText : S_text;
     if (isPressed && !isFlat) {
@@ -1814,7 +1818,7 @@ void PhantomStyle::drawPrimitive(PrimitiveElement elem,
     bool isSunken = state & State_Sunken;
     bool isEnabled = state & State_Enabled;
     Swatchy outlineColor =
-        isHighlighted ? S_highlight_outline : S_window_outline;
+        isHighlighted ? S_highlight_outline : S_window_outline_dark_visible;
     Swatchy bgFillColor = isSunken ? S_highlight : S_base;
     QPointF circleCenter(rx + rw / 2.0, ry + rh / 2.0);
     const qreal lineThickness = 1.0;
