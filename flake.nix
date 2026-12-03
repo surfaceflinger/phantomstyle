@@ -98,6 +98,7 @@
 
       homeModule =
         {
+          config,
           lib,
           pkgs,
           ...
@@ -105,9 +106,27 @@
         {
           imports = [ qqc2Module ];
 
-          qt.enable = lib.mkDefault true;
-          qt.style.name = lib.mkForce "phantom";
-          qt.style.package = lib.mkForce [ (self.lib.mkPackage pkgs) ];
+          options.qt.phantomstyle.envStyleOverride = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+            description = ''
+              Whether to force the QtWidgets style with QT_STYLE_OVERRIDE.
+              The default leaves it empty so qt6ct selects the style.
+            '';
+          };
+
+          config = {
+            qt.enable = lib.mkDefault true;
+            qt.style.name = lib.mkForce "phantom";
+            qt.style.package = lib.mkForce [ (self.lib.mkPackage pkgs) ];
+
+            home.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
+              if config.qt.phantomstyle.envStyleOverride then "phantom" else ""
+            );
+            systemd.user.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
+              if config.qt.phantomstyle.envStyleOverride then "phantom" else ""
+            );
+          };
         };
     in
     {
