@@ -51,13 +51,21 @@ imports = [ inputs.phantomstyle.homeModules.default ];
 ```
 
 Importing the module installs the plugin, enables Qt configuration if needed,
-and sets `qt.style.name` to `phantom`. It leaves the platform theme alone, so
-it can be used together with stylix and qt6ct.
+and sets `qt.style.name` to `phantom`. It also installs the Qt Quick Controls
+style and sets `QT_QUICK_CONTROLS_STYLE=Phantom`. It leaves the platform theme
+alone, so it can be used together with stylix and qt6ct.
 
-The package can also be built directly:
+The Qt Quick style can be enabled without the QtWidgets style:
+
+```nix
+imports = [ inputs.phantomstyle.homeModules.qqc2 ];
+```
+
+The packages can also be built directly:
 
 ```sh
 nix build github:surfaceflinger/phantomstyle#phantomstyle
+nix build github:surfaceflinger/phantomstyle#phantomstyle-qqc2
 ```
 
 ## Compatibility
@@ -79,6 +87,8 @@ The fork adds a small set of visual fixes on top:
 * Item-view grid lines are lighter and more readable in dark palettes.
 * Checkbox and radio button borders are lighter and more visible in dark
   palettes.
+* A Phantom-flavoured Qt Quick Controls style lives in `qqc2/`, based on
+  Qt's Fusion QML style.
 
 The original scrollbars, sliders, push buttons, menu layout and tree-view
 metrics are kept unchanged.

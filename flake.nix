@@ -1,5 +1,5 @@
 {
-  description = "Qt 6 port of PhantomStyle, packaged as a QStyle plugin";
+  description = "Qt 6 port of PhantomStyle, with QtWidgets and Qt Quick Controls styles";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -13,11 +13,13 @@
       systems = lib.filter (lib.hasSuffix "-linux") lib.systems.flakeExposed;
       forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
+      version = "git-${self.shortRev or "dirty"}";
+
       package =
         pkgs:
         pkgs.stdenv.mkDerivation {
           pname = "phantomstyle";
-          version = "git-${self.shortRev or "dirty"}";
+          inherit version;
           src = self;
 
           nativeBuildInputs = [ pkgs.qt6.qtbase ];
@@ -52,32 +54,76 @@
           };
         };
 
+      qqc2Package =
+        pkgs:
+        pkgs.stdenvNoCC.mkDerivation {
+          pname = "phantomstyle-qqc2";
+          inherit version;
+          src = self;
+
+          dontBuild = true;
+
+          installPhase = ''
+            runHook preInstall
+            cd "$NIX_BUILD_TOP/$sourceRoot"
+            mkdir -p "$out/${pkgs.qt6.qtbase.qtQmlPrefix}"
+            cp -r qqc2/Phantom "$out/${pkgs.qt6.qtbase.qtQmlPrefix}/Phantom"
+            install -Dm644 qqc2/README.md \
+              "$out/share/doc/phantomstyle-qqc2/README.md"
+            install -Dm644 LICENSE \
+              "$out/share/licenses/phantomstyle-qqc2/LICENSE"
+            runHook postInstall
+          '';
+
+          meta = {
+            description = "Phantom-flavoured Qt Quick Controls style";
+            homepage = "https://github.com/surfaceflinger/phantomstyle";
+            license = pkgs.lib.licenses.lgpl3Plus;
+            platforms = pkgs.lib.platforms.linux;
+          };
+        };
+
+      qqc2Module =
+        {
+          lib,
+          pkgs,
+          ...
+        }:
+        {
+          qt.enable = lib.mkDefault true;
+          home.packages = [ (self.lib.mkQqc2Package pkgs) ];
+          home.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "Phantom";
+          systemd.user.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "Phantom";
+        };
+
       homeModule =
         {
           lib,
           pkgs,
           ...
         }:
-        let
-          phantomstyle = self.lib.mkPackage pkgs;
-        in
         {
+          imports = [ qqc2Module ];
+
           qt.enable = lib.mkDefault true;
           qt.style.name = lib.mkForce "phantom";
-          qt.style.package = lib.mkForce [ phantomstyle ];
+          qt.style.package = lib.mkForce [ (self.lib.mkPackage pkgs) ];
         };
     in
     {
       lib.mkPackage = package;
+      lib.mkQqc2Package = qqc2Package;
 
       packages = forAllSystems (pkgs: {
         default = package pkgs;
         phantomstyle = package pkgs;
+        phantomstyle-qqc2 = qqc2Package pkgs;
       });
 
       homeModules = {
         default = homeModule;
         phantomstyle = homeModule;
+        qqc2 = qqc2Module;
       };
     };
 }
