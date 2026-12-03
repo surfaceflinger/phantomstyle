@@ -124,10 +124,10 @@
             qt.style.package = lib.mkForce [ (self.lib.mkPackage pkgs) ];
 
             home.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
-              if config.qt.phantomstyle.envStyleOverride then "phantom" else ""
+              if config.qt.phantomstyle.envStyleOverride then "Phantom" else ""
             );
             systemd.user.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
-              if config.qt.phantomstyle.envStyleOverride then "phantom" else ""
+              if config.qt.phantomstyle.envStyleOverride then "Phantom" else ""
             );
           };
         };
