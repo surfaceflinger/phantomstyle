@@ -111,7 +111,10 @@
             default = false;
             description = ''
               Whether to force the QtWidgets style with QT_STYLE_OVERRIDE.
-              The default leaves it empty so qt6ct selects the style.
+
+              The default is false, which is correct: the platform theme selects
+              the style. Setting QT_STYLE_OVERRIDE is a hack that bypasses the
+              platform theme and can break applications.
             '';
           };
 

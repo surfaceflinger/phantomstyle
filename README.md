@@ -56,9 +56,13 @@ style and sets `QT_QUICK_CONTROLS_STYLE=Phantom`. It leaves the platform theme
 alone, so it can be used together with stylix and qt6ct.
 
 By default `QT_STYLE_OVERRIDE` is forced empty so qt6ct's
-`Appearance.style=phantom` selects the style. Set
-`qt.phantomstyle.envStyleOverride = true` to force
-`QT_STYLE_OVERRIDE=phantom` instead.
+`Appearance.style=phantom` selects the style. This is the correct behavior: the
+platform theme owns the style selection.
+
+`QT_STYLE_OVERRIDE` is a process-wide environment hack that bypasses the
+platform theme and can break applications. Set
+`qt.phantomstyle.envStyleOverride = true` only when you explicitly need to
+force `QT_STYLE_OVERRIDE=phantom`.
 
 The Qt Quick style can be enabled without the QtWidgets style:
 
