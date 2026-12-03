@@ -353,6 +353,7 @@ Q_NEVER_INLINE void PhSwatch::loadFromQPalette(const QPalette& pal) {
   using namespace SwatchColors;
   namespace Dc = DeriveColors;
   const bool isEnabled = pal.currentColorGroup() != QPalette::Disabled;
+  const bool isLight = Dc::hack_isLightPalette(pal);
   QColor colors[Num_SwatchColors];
   colors[S_none] = QColor();
 
@@ -385,7 +386,9 @@ Q_NEVER_INLINE void PhSwatch::loadFromQPalette(const QPalette& pal) {
       isEnabled ? Dc::specularOf(colors[S_button_pressed])
                 : colors[S_button_pressed];
   colors[S_base_shadow] = Dc::overhangShadowOf(colors[S_base]);
-  colors[S_base_divider] = Dc::dividerColor(colors[S_base]);
+  colors[S_base_divider] = isLight
+      ? Dc::dividerColor(colors[S_base])
+      : Dc::adjustLightness(colors[S_window], 0.15);
   colors[S_windowText_disabled] =
       pal.color(QPalette::Disabled, QPalette::WindowText);
   colors[S_highlight_outline] = Dc::adjustLightness(colors[S_highlight], -0.05);
