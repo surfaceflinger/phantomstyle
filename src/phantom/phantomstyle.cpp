@@ -4186,6 +4186,15 @@ int PhantomStyle::pixelMetric(PixelMetric metric, const QStyleOption* option,
     val = 16;
     break;
   }
+  case PM_LineEditIconSize:
+    if (option)
+      return option->fontMetrics.height();
+    if (widget)
+      return widget->fontMetrics().height();
+    val = 16;
+    break;
+  case PM_LineEditIconMargin:
+    return qMax(2, proxy()->pixelMetric(PM_LineEditIconSize, option, widget) / 4);
   case PM_DockWidgetTitleBarButtonMargin:
     val = 2;
     break;
