@@ -38,12 +38,11 @@ T.TreeViewDelegate {
         implicitHeight: 24 // same as Button.qml
 
         property ColorImage arrow : ColorImage {
-            parent: control.indicator
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
             rotation:  control.expanded ? 0 : (control.mirrored ? 90 : -90)
             source: "images/arrow.png"
-            color: control.palette.windowText
+            color: control.highlighted ? Phantom.highlightedText(control.palette) : control.palette.windowText
             defaultColor: "#353637"
         }
     }
@@ -58,6 +57,9 @@ T.TreeViewDelegate {
 
     contentItem: Label {
         text: control.model.display
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.highlighted ? Phantom.highlightedText(control.palette)
+                                   : control.palette.text
         elide: Text.ElideRight
         visible: !control.editing
     }

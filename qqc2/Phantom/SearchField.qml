@@ -29,34 +29,29 @@ T.SearchField {
     delegate: MenuItem {
         id: delegate
 
+        required property var model
+        required property int index
+
         width: ListView.view.width
-        highlighted: control.highlightedIndex === index
+        highlighted: control.highlightedIndex === delegate.index
         hoverEnabled: control.hoverEnabled
 
         contentItem: Text {
-            text: delegate.model[control.textRole]
-            font.weight: control.currentIndex === index ? Font.DemiBold : Font.Normal
-            color: delegate.highlighted ? palette.highlightedText : palette.windowText
+            text: control.textRole ? delegate.model[control.textRole] : delegate.model.modelData
+            font.weight: control.currentIndex === delegate.index ? Font.DemiBold : Font.Normal
+            color: delegate.highlighted ? delegate.palette.highlightedText : delegate.palette.text
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter
         }
-
-        required property var model
-        required property int index
     }
 
-    searchIndicator.indicator: PaddedRectangle {
+    searchIndicator.indicator: Rectangle {
         implicitWidth: 22
         implicitHeight: 20
         height: control.height - 2
 
         x: !control.mirrored ? 1 : control.width - width - 1
         y: 1
-
-        radius: 1.7
-        clip: true
-        topPadding: -2
-        leftPadding: -2
 
         color: control.searchIndicator.pressed ? Phantom.buttonColor(control.palette, false, true, true) : "transparent"
 
@@ -65,13 +60,12 @@ T.SearchField {
             y: (parent.height - height) / 2
             width: 18
             height: 18
-            color: control.palette.buttonText
+            color: control.enabled && parent.enabled ? control.palette.buttonText : Phantom.disabledText(control.palette)
             source: "images/search-magnifier.png"
-            opacity: enabled ? 1 : 0.3
         }
     }
 
-    clearIndicator.indicator: PaddedRectangle {
+    clearIndicator.indicator: Rectangle {
         implicitWidth: 22
         implicitHeight: 20
         height: control.height - 2
@@ -80,11 +74,6 @@ T.SearchField {
         y: 1
         visible: control.text.length > 0
 
-        radius: 1.7
-        clip: true
-        topPadding: -2
-        leftPadding: -2
-
         color: control.clearIndicator.pressed ? Phantom.buttonColor(control.palette, false, true, true) : "transparent"
 
         ColorImage {
@@ -92,47 +81,45 @@ T.SearchField {
             y: (parent.height - height) / 2
             width: 18
             height: 18
-            color: control.palette.buttonText
+            color: control.enabled && parent.enabled ? control.palette.buttonText : Phantom.disabledText(control.palette)
             source: "images/close_circle.png"
-            opacity: enabled ? 1 : 0.3
         }
     }
 
     contentItem: T.TextField {
+        id: textField
         implicitHeight: Math.max(contentHeight + topPadding + bottomPadding,
                                  placeholder.implicitHeight + topPadding + bottomPadding)
 
-        leftPadding: !control.mirrored ? 6 : 0
-        rightPadding: !control.mirrored ? 6 : 0
+        leftPadding: 6
+        rightPadding: 6
 
         text: control.text
         placeholderText: control.placeholderText
-
-        PlaceholderText {
-            id: placeholder
-            x: parent.leftPadding
-            y: parent.topPadding
-            width: parent.width - parent.leftPadding - parent.rightPadding
-            height: parent.height - parent.topPadding - parent.bottomPadding
-
-            text: control.placeholderText
-            font: parent.font
-            color: control.palette.placeholderText
-            visible: !parent.length && !parent.preeditText && (!parent.activeFocus || parent.horizontalAlignment !== Qt.AlignHCenter)
-            verticalAlignment: parent.verticalAlignment
-            elide: Text.ElideRight
-            renderType: parent.renderType
-        }
-
         selectByMouse: control.selectTextByMouse
-
-        color: control.palette.text
+        color: control.enabled ? control.palette.text : Phantom.disabledText(control.palette)
         selectionColor: control.palette.highlight
         selectedTextColor: control.palette.highlightedText
         verticalAlignment: TextInput.AlignVCenter
 
         ContextMenu.menu: TextEditingContextMenu {
-            editor: parent
+            editor: textField
+        }
+
+        PlaceholderText {
+            id: placeholder
+            x: textField.leftPadding
+            y: textField.topPadding
+            width: textField.width - textField.leftPadding - textField.rightPadding
+            height: textField.height - textField.topPadding - textField.bottomPadding
+
+            text: control.placeholderText
+            font: textField.font
+            color: control.palette.placeholderText
+            visible: !textField.length && !textField.preeditText && (!textField.activeFocus || textField.horizontalAlignment !== Qt.AlignHCenter)
+            verticalAlignment: textField.verticalAlignment
+            elide: Text.ElideRight
+            renderType: textField.renderType
         }
     }
 
@@ -140,79 +127,50 @@ T.SearchField {
         implicitWidth: 120
         implicitHeight: 24
 
-        radius: 2
-        color: control.palette.base
-        border.color: control.activeFocus ? Phantom.highlightedOutline(control.palette) : Phantom.outline(control.palette)
-
-        Rectangle {
-            x: 1; y: 1
-            width: parent.width - 2
-            height: parent.height - 2
-            color: "transparent"
-            border.color: Color.transparent(Phantom.highlightedOutline(control.palette), 40 / 255)
-            visible: control.activeFocus
-            radius: 1.7
-        }
-
-        Rectangle {
-            x: 2
-            y: 1
-            width: parent.width - 4
-            height: 1
-            color: Phantom.topShadow
-        }
+        radius: 0
+        color: control.enabled ? control.palette.base : control.palette.window
+        border.width: 1
+        border.color: !control.enabled ? Phantom.disabledOutline(control.palette)
+                    : control.activeFocus ? Phantom.highlightedOutline(control.palette)
+                                          : Phantom.outline(control.palette)
 
         Rectangle {
             x: !control.mirrored ? 1 : parent.width - width - 1
             y: 1
-            width: control.searchIndicator.indicator && control.searchIndicator.indicator.visible
-                   ? control.searchIndicator.indicator.width + 1  : 0
+            visible: Boolean(control.searchIndicator.indicator && control.searchIndicator.indicator.visible)
+            width: visible ? control.searchIndicator.indicator.width + 1 : 0
             height: parent.height - 2
-            radius: 2
 
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Phantom.gradientStart(Phantom.buttonColor(control.palette, control.visualFocus, false, control.searchIndicator.hovered))
-                }
-                GradientStop {
-                    position: 1
-                    color: Phantom.gradientStop(Phantom.buttonColor(control.palette, control.visualFocus, false, control.searchIndicator.hovered))
-                }
-            }
+            color: control.enabled
+                   ? Phantom.buttonColor(control.palette, control.visualFocus, false, control.searchIndicator.hovered)
+                   : Phantom.disabledButtonColor(control.palette)
 
             Rectangle {
                 x: !control.mirrored ? parent.width - 1 : 0
                 width: 1
                 height: parent.height
-                color: Phantom.outline(control.palette)
+                color: control.enabled ? Phantom.outline(control.palette)
+                                       : Phantom.disabledOutline(control.palette)
             }
         }
 
         Rectangle {
             x: control.mirrored ? 1 : parent.width - width - 1
             y: 1
-            width: control.clearIndicator.indicator && control.clearIndicator.indicator.visible
-                   ? control.clearIndicator.indicator.width + 1  : 0
+            visible: Boolean(control.clearIndicator.indicator && control.clearIndicator.indicator.visible)
+            width: visible ? control.clearIndicator.indicator.width + 1 : 0
             height: parent.height - 2
-            radius: 2
 
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Phantom.gradientStart(Phantom.buttonColor(control.palette, control.visualFocus, false, control.clearIndicator.hovered))
-                }
-                GradientStop {
-                    position: 1
-                    color: Phantom.gradientStop(Phantom.buttonColor(control.palette, control.visualFocus, false, control.clearIndicator.hovered))
-                }
-            }
+            color: control.enabled
+                   ? Phantom.buttonColor(control.palette, control.visualFocus, false, control.clearIndicator.hovered)
+                   : Phantom.disabledButtonColor(control.palette)
 
             Rectangle {
                 x: control.mirrored ? parent.width - 1 : 0
                 width: 1
                 height: parent.height
-                color: Phantom.outline(control.palette)
+                color: control.enabled ? Phantom.outline(control.palette)
+                                       : Phantom.disabledOutline(control.palette)
             }
         }
     }
@@ -220,9 +178,12 @@ T.SearchField {
     popup: T.Popup {
         y: control.height
         width: control.width
-        height: Math.min(contentItem.implicitHeight, control.Window.height - control.y - control.height - control.padding)
+        height: control.Window.window
+                ? Math.max(0, Math.min(contentItem.implicitHeight + 2, control.Window.height - topMargin - bottomMargin))
+                : contentItem.implicitHeight + 2
         topMargin: 6
         bottomMargin: 6
+        padding: 1
         palette: control.palette
 
         contentItem: ListView {
@@ -236,17 +197,9 @@ T.SearchField {
         }
 
         background: Rectangle {
-            color: control.popup.palette.window
+            color: control.popup.palette.base
+            border.width: 1
             border.color: Phantom.outline(control.palette)
-
-            Rectangle {
-                z: -1
-                x: 1; y: 1
-                width: parent.width
-                height: parent.height
-                color: control.palette.shadow
-                opacity: 0.2
-            }
         }
     }
 }

@@ -16,11 +16,14 @@ Rectangle {
     implicitWidth: 13
     implicitHeight: 13
 
-    rotation: handle.vertical ? -90 : 0
-    radius: 2
-    color: Phantom.buttonColor(handle.palette, handle.visualFocus,
-                               handle.pressed, handle.enabled && handle.hovered)
+    radius: 0
+    color: handle.enabled
+           ? Phantom.buttonColor(handle.palette, handle.visualFocus,
+                                 handle.pressed, handle.hovered)
+           : Phantom.disabledButtonColor(handle.palette)
     border.width: 1
-    border.color: handle.visualFocus ? Phantom.highlightedOutline(handle.palette)
-                                     : Phantom.outline(handle.palette)
+    border.color: !handle.enabled
+                  ? Phantom.disabledOutline(handle.palette)
+                  : handle.visualFocus ? Phantom.highlightedOutline(handle.palette)
+                                       : Phantom.outline(handle.palette)
 }

@@ -22,7 +22,7 @@ T.TabButton {
     icon.width: 16
     icon.height: 16
 
-    z: checked
+    z: control.checked ? 1 : 0
 
     contentItem: IconLabel {
         spacing: control.spacing
@@ -42,8 +42,12 @@ T.TabButton {
 
         radius: 0
         border.width: 1
-        border.color: Qt.lighter(Phantom.outline(control.palette), 1.1)
-        color: control.checked ? Phantom.tabFrameColor(control.palette)
+        border.color: !control.enabled ? Phantom.disabledOutline(control.palette)
+                    : control.visualFocus ? Phantom.highlightedOutline(control.palette)
+                                          : Phantom.outline(control.palette)
+        color: !control.enabled ? Phantom.disabledButtonColor(control.palette)
+             : control.checked ? Phantom.tabFrameColor(control.palette)
+             : control.hovered ? Phantom.buttonColor(control.palette, false, false, true)
                                : Qt.darker(Phantom.tabFrameColor(control.palette), 1.08)
 
         Rectangle {

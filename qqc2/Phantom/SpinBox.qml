@@ -13,7 +13,7 @@ T.SpinBox {
 
     // Note: the width of the indicators are calculated into the padding
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
-                            contentItem.implicitWidth + leftPadding + rightPadding)
+                            implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding,
                              up.implicitIndicatorHeight + down.implicitIndicatorHeight)
@@ -33,7 +33,7 @@ T.SpinBox {
         text: control.displayText
 
         font: control.font
-        color: control.palette.text
+        color: control.enabled ? control.palette.text : Phantom.disabledText(control.palette)
         selectionColor: control.palette.highlight
         selectedTextColor: control.palette.highlightedText
         horizontalAlignment: Qt.AlignHCenter
@@ -49,48 +49,38 @@ T.SpinBox {
         }
     }
 
-    up.indicator: PaddedRectangle {
+    up.indicator: Rectangle {
         x: control.mirrored ? 1 : control.width - width - 1
         y: 1
         height: control.height / 2 - 1
         implicitWidth: 16
         implicitHeight: 10
 
-        radius: 1.7
-        clip: true
-        topPadding: -2
-        leftPadding: -2
         color: control.up.pressed ? Phantom.buttonColor(control.palette, false, true, true) : "transparent"
 
         ColorImage {
             scale: -1
             width: parent.width
             height: parent.height
-            opacity: enabled ? 1.0 : 0.5
-            color: control.palette.buttonText
+            color: control.enabled && parent.enabled ? control.palette.buttonText : Phantom.disabledText(control.palette)
             source: "images/arrow.png"
             fillMode: Image.Pad
         }
     }
 
-    down.indicator: PaddedRectangle {
+    down.indicator: Rectangle {
         x: control.mirrored ? 1 : control.width - width - 1
         y: control.height - height - 1
         height: control.height / 2 - 1
         implicitWidth: 16
         implicitHeight: 10
 
-        radius: 1.7
-        clip: true
-        topPadding: -2
-        leftPadding: -2
         color: control.down.pressed ? Phantom.buttonColor(control.palette, false, true, true) : "transparent"
 
         ColorImage {
             width: parent.width
             height: parent.height
-            opacity: enabled ? 1.0 : 0.5
-            color: control.palette.buttonText
+            color: control.enabled && parent.enabled ? control.palette.buttonText : Phantom.disabledText(control.palette)
             source: "images/arrow.png"
             fillMode: Image.Pad
         }
@@ -100,17 +90,12 @@ T.SpinBox {
         implicitWidth: 120
         implicitHeight: 24
 
-        radius: 2
-        color: control.palette.base
-        border.color: control.activeFocus ? Phantom.highlightedOutline(control.palette) : Phantom.outline(control.palette)
-
-        Rectangle {
-            x: 2
-            y: 1
-            width: parent.width - 4
-            height: 1
-            color: Phantom.topShadow
-        }
+        radius: 0
+        color: control.enabled ? control.palette.base : control.palette.window
+        border.width: 1
+        border.color: !control.enabled ? Phantom.disabledOutline(control.palette)
+                    : control.activeFocus ? Phantom.highlightedOutline(control.palette)
+                                          : Phantom.outline(control.palette)
 
         Rectangle {
             x: control.mirrored ? 1 : parent.width - width - 1
@@ -119,34 +104,18 @@ T.SpinBox {
                             control.down.indicator ? control.down.indicator.width : 0) + 1
             height: parent.height - 2
 
-            radius: 2
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Phantom.gradientStart(Phantom.buttonColor(control.palette, control.visualFocus, false, control.up.hovered || control.down.hovered))
-                }
-                GradientStop {
-                    position: 1
-                    color: Phantom.gradientStop(Phantom.buttonColor(control.palette, control.visualFocus, false, control.up.hovered || control.down.hovered))
-                }
-            }
+            color: control.enabled
+                   ? Phantom.buttonColor(control.palette, control.visualFocus, false,
+                                         control.up.hovered || control.down.hovered)
+                   : Phantom.disabledButtonColor(control.palette)
 
             Rectangle {
                 x: control.mirrored ? parent.width - 1 : 0
                 height: parent.height
                 width: 1
-                color: Phantom.outline(control.palette)
+                color: control.enabled ? Phantom.outline(control.palette)
+                                       : Phantom.disabledOutline(control.palette)
             }
-        }
-
-        Rectangle {
-            x: 1; y: 1
-            width: parent.width - 2
-            height: parent.height - 2
-            color: "transparent"
-            border.color: Color.transparent(Phantom.highlightedOutline(control.palette), 40 / 255)
-            visible: control.activeFocus
-            radius: 1.7
         }
     }
 }

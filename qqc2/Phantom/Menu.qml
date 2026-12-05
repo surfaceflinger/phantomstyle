@@ -45,10 +45,10 @@ T.Menu {
     }
 
     T.Overlay.modal: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 
     T.Overlay.modeless: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 }

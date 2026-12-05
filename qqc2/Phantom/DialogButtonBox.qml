@@ -33,17 +33,7 @@ T.DialogButtonBox {
 
     background: Rectangle {
         implicitHeight: 34
-        width: parent.width
-        height: parent.height
-        color: "transparent"
-        border.color: Phantom.highContrast ? control.palette.windowText : "transparent"
+        color: control.palette.window
         radius: 2
-        Rectangle {
-            x: 1; y: 1
-            width: parent.width - 2
-            height: parent.height - 2
-            color: control.palette.window
-            radius: 2
-        }
     }
 }

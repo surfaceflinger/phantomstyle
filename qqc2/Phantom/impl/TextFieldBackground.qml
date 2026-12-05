@@ -10,9 +10,10 @@ Rectangle {
 
     required property Item control
 
-    radius: 2
-    color: control.palette.base
+    radius: 0
+    color: control.enabled ? control.palette.base : control.palette.window
     border.width: 1
-    border.color: control.activeFocus ? Phantom.highlightedOutline(control.palette)
+    border.color: !control.enabled ? Phantom.disabledOutline(control.palette)
+                : control.activeFocus ? Phantom.highlightedOutline(control.palette)
                                       : Phantom.outline(control.palette)
 }

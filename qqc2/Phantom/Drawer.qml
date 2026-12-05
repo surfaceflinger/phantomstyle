@@ -18,39 +18,40 @@ T.Drawer {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
 
-    topPadding: SafeArea.margins.top + (control.edge === Qt.BottomEdge)
-    leftPadding: SafeArea.margins.left + (control.edge === Qt.RightEdge)
-    rightPadding: SafeArea.margins.right + (control.edge === Qt.LeftEdge)
-    bottomPadding: SafeArea.margins.bottom + (control.edge === Qt.TopEdge)
+    topPadding: SafeArea.margins.top + (control.edge === Qt.BottomEdge ? 1 : 0)
+    leftPadding: SafeArea.margins.left + (control.edge === Qt.RightEdge ? 1 : 0)
+    rightPadding: SafeArea.margins.right + (control.edge === Qt.LeftEdge ? 1 : 0)
+    bottomPadding: SafeArea.margins.bottom + (control.edge === Qt.TopEdge ? 1 : 0)
 
     enter: Transition { SmoothedAnimation { velocity: 5 } }
     exit: Transition { SmoothedAnimation { velocity: 5 } }
 
     background: Rectangle {
-        color: control.palette.window
+        id: backgroundRect
         readonly property bool horizontal: control.edge === Qt.LeftEdge || control.edge === Qt.RightEdge
+        color: control.palette.window
         Rectangle {
-            width: parent.horizontal ? 1 : parent.width
-            height: parent.horizontal ? parent.height : 1
-            color: control.palette.mid
+            width: backgroundRect.horizontal ? 1 : parent.width
+            height: backgroundRect.horizontal ? parent.height : 1
+            color: Phantom.outline(control.palette)
             x: control.edge === Qt.LeftEdge ? parent.width - 1 : 0
             y: control.edge === Qt.TopEdge ? parent.height - 1 : 0
         }
         Rectangle {
-            width: parent.horizontal ? 1 : parent.width
-            height: parent.horizontal ? parent.height : 1
+            width: backgroundRect.horizontal ? 1 : parent.width
+            height: backgroundRect.horizontal ? parent.height : 1
             color: control.palette.shadow
             opacity: 0.2
-            x: control.edge === Qt.LeftEdge ? parent.width : 0
-            y: control.edge === Qt.TopEdge ? parent.height : 0
+            x: control.edge === Qt.LeftEdge ? parent.width : (control.edge === Qt.RightEdge ? -1 : 0)
+            y: control.edge === Qt.TopEdge ? parent.height : (control.edge === Qt.BottomEdge ? -1 : 0)
         }
     }
 
     T.Overlay.modal: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 
     T.Overlay.modeless: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 }

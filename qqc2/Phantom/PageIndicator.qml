@@ -20,15 +20,15 @@ T.PageIndicator {
     spacing: 4
 
     delegate: Rectangle {
+        required property int index
+
         implicitWidth: 6
         implicitHeight: 6
 
         radius: width / 2
-        color: control.palette.shadow
+        color: control.palette.windowText
 
-        opacity: index === currentIndex ? 0.95 : pressed ? 0.75 : 0.45
-
-        required property int index
+        opacity: index === control.currentIndex ? 0.95 : control.pressed ? 0.75 : 0.45
 
         Behavior on opacity { OpacityAnimator { duration: 100 } }
     }

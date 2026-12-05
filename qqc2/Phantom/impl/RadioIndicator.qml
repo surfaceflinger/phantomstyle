@@ -3,6 +3,7 @@
 // Qt-Security score:significant reason:default
 
 import QtQuick
+import QtQuick.Controls.impl
 import Phantom
 
 Rectangle {

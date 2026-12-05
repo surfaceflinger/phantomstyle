@@ -24,14 +24,14 @@ T.SwitchDelegate {
     icon.height: 16
 
     indicator: SwitchIndicator {
-        x: control.text ? (control.mirrored ? control.leftPadding : control.width - width - control.rightPadding) : control.leftPadding + (control.availableWidth - width) / 2
+        x: control.mirrored ? control.leftPadding : control.width - width - control.rightPadding
         y: control.topPadding + (control.availableHeight - height) / 2
         control: control
     }
 
     contentItem: IconLabel {
-        leftPadding: control.mirrored ? control.indicator.width + control.spacing : 0
-        rightPadding: !control.mirrored ? control.indicator.width + control.spacing : 0
+        leftPadding: control.mirrored && control.indicator ? control.indicator.width + control.spacing : 0
+        rightPadding: !control.mirrored && control.indicator ? control.indicator.width + control.spacing : 0
 
         spacing: control.spacing
         mirrored: control.mirrored
@@ -41,13 +41,16 @@ T.SwitchDelegate {
         icon: control.icon
         text: control.text
         font: control.font
-        color: control.highlighted ? Phantom.highlightedText(control.palette) : control.palette.text
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.highlighted ? Phantom.highlightedText(control.palette)
+                                   : control.palette.text
     }
 
     background: Rectangle {
         implicitWidth: 100
         implicitHeight: 20
-        color: control.down ? Phantom.buttonColor(control.palette, false, true, true)
-                            : control.highlighted ? Phantom.highlight(control.palette) : control.palette.base
+        color: control.highlighted ? (control.down ? Qt.darker(Phantom.highlight(control.palette), 1.1) : Phantom.highlight(control.palette))
+             : control.down ? Phantom.buttonColor(control.palette, false, true, true)
+                            : control.palette.base
     }
 }

@@ -27,18 +27,19 @@ T.GroupBox {
 
         text: control.title
         font: control.font
-        color: control.palette.windowText
+        color: control.enabled ? control.palette.windowText : Phantom.disabledText(control.palette)
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
 
     background: Rectangle {
         y: control.topPadding - control.bottomPadding
-        width: parent.width
-        height: parent.height - control.topPadding + control.bottomPadding
+        width: control.width
+        height: control.height - control.topPadding + control.bottomPadding
 
-        radius: 2
-        color: Color.transparent("black", 3 / 255)
-        border.color: Qt.lighter(Phantom.outline(control.palette), 1.08)
+        radius: 0
+        color: "transparent"
+        border.color: control.enabled ? Phantom.outline(control.palette)
+                                      : Phantom.disabledOutline(control.palette)
     }
 }

@@ -26,7 +26,7 @@ T.RangeSlider {
         pressed: control.first.pressed
         hovered: control.first.hovered
         vertical: control.vertical
-        visualFocus: activeFocus
+        visualFocus: control.visualFocus && activeFocus
     }
 
     second.handle: SliderHandle {
@@ -37,7 +37,7 @@ T.RangeSlider {
         pressed: control.second.pressed
         hovered: control.second.hovered
         vertical: control.vertical
-        visualFocus: activeFocus
+        visualFocus: control.visualFocus && activeFocus
     }
 
     background: SliderGroove {

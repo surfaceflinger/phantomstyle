@@ -31,6 +31,7 @@ T.ToolBar {
         Rectangle {
             width: parent.width
             height: 1
+            visible: control.position === T.ToolBar.Footer
             color: Phantom.outline(control.palette)
         }
 
@@ -38,6 +39,7 @@ T.ToolBar {
             y: parent.height - height
             width: parent.width
             height: 1
+            visible: control.position === T.ToolBar.Header
             color: Phantom.outline(control.palette)
         }
     }

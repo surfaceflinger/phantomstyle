@@ -17,13 +17,7 @@ T.SplitView {
     handle: Rectangle {
         implicitWidth: control.orientation === Qt.Horizontal ? 2 : control.width
         implicitHeight: control.orientation === Qt.Horizontal ? control.height : 2
-        color: {
-            if (Phantom.highContrast)
-                return T.SplitHandle.pressed ? Phantom.highlightedOutline(control.palette)
-                                             : (enabled && T.SplitHandle.hovered ? control.palette.button : Phantom.outline(control.palette));
-            else
-                return T.SplitHandle.pressed ? control.palette.dark
-                                             : (enabled && T.SplitHandle.hovered ? control.palette.midlight : control.palette.mid)
-        }
+        color: T.SplitHandle.pressed ? Phantom.highlightedOutline(control.palette)
+             : (control.enabled && T.SplitHandle.hovered ? control.palette.button : Phantom.outline(control.palette))
     }
 }

@@ -16,19 +16,12 @@ T.ToolSeparator {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
 
-    padding: vertical ? 6 : 2
-    verticalPadding: vertical ? 2 : 6
+    padding: control.vertical ? 6 : 2
+    verticalPadding: control.vertical ? 2 : 6
 
     contentItem: Rectangle {
-        implicitWidth: control.vertical ? 2 : 8
-        implicitHeight: control.vertical ? 8 : 2
-        color: Qt.darker(control.palette.window, 1.1)
-
-        Rectangle {
-            x: 1
-            width: 1
-            height: parent.height
-            color: Qt.lighter(control.palette.window, 1.1)
-        }
+        implicitWidth: control.vertical ? 1 : 8
+        implicitHeight: control.vertical ? 8 : 1
+        color: Phantom.outline(control.palette)
     }
 }

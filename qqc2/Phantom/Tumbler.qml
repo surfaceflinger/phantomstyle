@@ -46,8 +46,8 @@ T.Tumbler {
     }
 
     background: Rectangle {
-        visible: Phantom.highContrast
-        border.color: control.visualFocus ? Phantom.highlight(control.palette) : Phantom.outline(control.palette)
+        visible: control.visualFocus
+        border.color: Phantom.highlightedOutline(control.palette)
         color: "transparent"
         radius: 2
     }

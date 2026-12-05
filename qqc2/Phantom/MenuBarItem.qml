@@ -32,7 +32,9 @@ T.MenuBarItem {
         icon: control.icon
         text: control.text
         font: control.font
-        defaultIconColor: control.down || control.highlighted ? Phantom.highlightedText(control.palette) : control.palette.text
+        defaultIconColor: !control.enabled ? Phantom.disabledText(control.palette)
+                        : control.down || control.highlighted ? Phantom.highlightedText(control.palette)
+                                                              : control.palette.windowText
         color: defaultIconColor
     }
 

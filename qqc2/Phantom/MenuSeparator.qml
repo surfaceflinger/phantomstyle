@@ -16,12 +16,12 @@ T.MenuSeparator {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
 
-    padding: Phantom.highContrast ? 0 : 5
+    padding: 5
     verticalPadding: 1
 
     contentItem: Rectangle {
         implicitWidth: 188
         implicitHeight: 1
-        color: Phantom.highContrast ? Phantom.outline(control.palette) : Qt.lighter(Phantom.darkShade, 1.06)
+        color: Phantom.outline(control.palette)
     }
 }

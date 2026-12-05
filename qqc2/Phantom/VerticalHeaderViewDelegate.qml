@@ -4,7 +4,7 @@
 
 import QtQuick
 import QtQuick.Templates as T
-import Phantom as PhantomControls
+import Phantom
 
 T.HeaderViewDelegate {
     id: control
@@ -20,23 +20,19 @@ T.HeaderViewDelegate {
     highlighted: selected
 
     background: Rectangle {
-        id: backgroundRect
-        color: control.palette.button
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: PhantomControls.Phantom.gradientStart(backgroundRect.color)
-            }
-            GradientStop {
-                position: 1
-                color: PhantomControls.Phantom.gradientStop(backgroundRect.color)
-            }
-        }
+        color: control.enabled
+               ? Phantom.buttonColor(control.palette, control.highlighted,
+                                     control.pressed, control.hovered)
+               : Phantom.disabledButtonColor(control.palette)
+        border.width: 1
+        border.color: control.enabled ? Phantom.outline(control.palette)
+                                      : Phantom.disabledOutline(control.palette)
     }
 
     contentItem: Label {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: control.model[control.headerView.textRole]
+        color: control.enabled ? control.palette.buttonText : Phantom.disabledText(control.palette)
+        text: control.headerView.textRole ? control.model[control.headerView.textRole] : control.model.display
     }
 }

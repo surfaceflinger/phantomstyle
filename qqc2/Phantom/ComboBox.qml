@@ -20,8 +20,8 @@ T.ComboBox {
                              implicitContentHeight + topPadding + bottomPadding,
                              implicitIndicatorHeight + topPadding + bottomPadding)
 
-    leftPadding: padding + (!control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width + spacing)
-    rightPadding: padding + (control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width + spacing)
+    leftPadding: control.padding + (!control.mirrored || !control.indicator || !control.indicator.visible ? 0 : control.indicator.width + control.spacing)
+    rightPadding: control.padding + (control.mirrored || !control.indicator || !control.indicator.visible ? 0 : control.indicator.width + control.spacing)
 
     delegate: MenuItem {
         required property var model
@@ -37,7 +37,8 @@ T.ComboBox {
     indicator: ColorImage {
         x: control.mirrored ? control.padding : control.width - width - control.padding
         y: control.topPadding + (control.availableHeight - height) / 2
-        color: control.editable ? control.palette.text : control.palette.buttonText
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.editable ? control.palette.text : control.palette.buttonText
         source: "images/arrow.png"
         width: 20
         fillMode: Image.Pad
@@ -60,7 +61,8 @@ T.ComboBox {
         validator: control.validator
         selectByMouse: control.selectTextByMouse
 
-        color: control.editable ? control.palette.text : control.palette.buttonText
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.editable ? control.palette.text : control.palette.buttonText
         selectionColor: control.palette.highlight
         selectedTextColor: control.palette.highlightedText
         verticalAlignment: Text.AlignVCenter
@@ -75,28 +77,16 @@ T.ComboBox {
             padding: 1
             leftPadding: control.mirrored ? -2 : padding
             rightPadding: !control.mirrored ? -2 : padding
-            color: control.palette.base
+            color: control.enabled ? control.palette.base : control.palette.window
             visible: control.editable && !control.flat
 
             Rectangle {
-                x: parent.width - width
+                x: control.mirrored ? 0 : parent.width - width
                 y: 1
                 width: 1
                 height: parent.height - 2
                 color: Phantom.buttonOutline(control.palette, control.activeFocus, control.enabled)
             }
-
-        }
-
-        Rectangle {
-            x: 1 - control.leftPadding
-            y: 1
-            width: control.width - 2
-            height: control.height - 2
-            color: "transparent"
-            border.color: Color.transparent(Phantom.highlightedOutline(control.palette), 40 / 255)
-            visible: control.activeFocus
-            radius: 1.7
         }
     }
 
@@ -106,13 +96,14 @@ T.ComboBox {
 
         control: control
         visible: !control.flat || control.down
-        // ### TODO: fix control.contentItem.activeFocus
-        highlighted: control.visualFocus || control.contentItem.activeFocus
+        highlighted: control.visualFocus || (control.contentItem ? control.contentItem.activeFocus : false)
     }
 
     popup: T.Popup {
         width: control.width
-        height: Math.min(contentItem.implicitHeight + 2, control.Window.height - topMargin - bottomMargin)
+        height: control.Window.window
+                ? Math.max(0, Math.min(contentItem.implicitHeight + 2, control.Window.height - topMargin - bottomMargin))
+                : contentItem.implicitHeight + 2
         topMargin: 6
         bottomMargin: 6
         padding: 1
@@ -131,7 +122,7 @@ T.ComboBox {
         }
 
         background: Rectangle {
-            color: control.popup.palette.window
+            color: control.popup.palette.base
             border.width: 1
             border.color: Phantom.outline(control.palette)
         }

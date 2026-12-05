@@ -24,41 +24,20 @@ T.Dialog {
 
     background: Rectangle {
         color: control.palette.window
-        border.color: Phantom.highContrast ? control.palette.windowText : control.palette.mid
+        border.color: Phantom.outline(control.palette)
         radius: 2
-
-        Rectangle {
-            z: -1
-            x: 1; y: 1
-            width: parent.width - 2
-            height: parent.height - 2
-            color: control.palette.shadow
-            opacity: 0.2
-            radius: 2
-        }
     }
 
     header: Label {
         text: control.title
-        visible: control.title && parent?.parent === Overlay.overlay
+        visible: control.title && parent?.parent === T.Overlay.overlay
         elide: Label.ElideRight
         font.bold: true
         padding: 6
         background: Rectangle {
-            border.color: Phantom.highContrast ? control.palette.windowText : "transparent"
-            color: "transparent"
-            width: parent.width
-            height: parent.height
+            color: control.palette.window
             topLeftRadius: 2
             topRightRadius: 2
-            Rectangle {
-                x: 1; y: 1
-                width: parent.width - 2
-                height: parent.height - 2
-                color: control.palette.window
-                topLeftRadius: 2
-                topRightRadius: 2
-            }
         }
     }
 
@@ -67,10 +46,10 @@ T.Dialog {
     }
 
     T.Overlay.modal: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 
     T.Overlay.modeless: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 }

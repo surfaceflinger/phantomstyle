@@ -39,8 +39,7 @@ T.MenuBar {
             y: parent.height - height
             width: parent.width
             height: 1
-            color: Phantom.mergedColors(Qt.darker(control.palette.window, 1.2),
-                                       Qt.lighter(Phantom.outline(control.palette), 1.4), 60)
+            color: Phantom.outline(control.palette)
         }
     }
 }

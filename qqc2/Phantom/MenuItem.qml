@@ -37,7 +37,9 @@ T.MenuItem {
         icon: control.icon
         text: control.text
         font: control.font
-        color: control.down || control.highlighted ? Phantom.highlightedText(control.palette) : control.palette.text
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.down || control.highlighted ? Phantom.highlightedText(control.palette)
+                                                   : control.palette.text
         menuItem: control
     }
 
@@ -48,7 +50,9 @@ T.MenuItem {
 
         visible: control.subMenu
         rotation: control.mirrored ? 90 : -90
-        color: control.down || control.hovered || control.highlighted ? Phantom.highlightedText(control.palette) : control.palette.text
+        color: !control.enabled ? Phantom.disabledText(control.palette)
+             : control.down || control.highlighted ? Phantom.highlightedText(control.palette)
+                                                   : control.palette.text
         source: "images/arrow.png"
         fillMode: Image.Pad
     }

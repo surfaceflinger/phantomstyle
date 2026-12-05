@@ -11,6 +11,6 @@ import Phantom.impl
 T.Label {
     id: control
 
-    color: control.palette.windowText
+    color: control.enabled ? control.palette.windowText : Phantom.disabledText(control.palette)
     linkColor: control.palette.link
 }

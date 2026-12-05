@@ -29,9 +29,9 @@ T.Button {
 
         icon: control.icon
         defaultIconColor: !control.enabled ? Phantom.disabledText(control.palette)
-            : control.checked || control.highlighted ? control.palette.brightText
-            : control.flat && !control.down ? (control.visualFocus ? control.palette.highlight
-            : control.palette.windowText) : control.palette.buttonText
+            : control.flat && !control.down && !control.checked && !control.highlighted
+                ? (control.visualFocus ? control.palette.highlight : control.palette.windowText)
+                : control.palette.buttonText
         text: control.text
         font: control.font
         color: control.enabled ? control.palette.buttonText
@@ -44,6 +44,6 @@ T.Button {
 
         control: control
         visible: !control.flat || control.down || control.checked || control.highlighted || control.visualFocus
-            || (enabled && control.hovered)
+            || (control.enabled && control.hovered)
     }
 }

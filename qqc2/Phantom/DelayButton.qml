@@ -33,7 +33,8 @@ T.DelayButton {
 
             text: control.text
             font: control.font
-            color: control.mirrored ? control.palette.brightText : control.palette.buttonText
+            color: !control.enabled ? Phantom.disabledText(control.palette)
+                 : control.mirrored ? Phantom.highlightedText(control.palette) : control.palette.buttonText
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -47,7 +48,8 @@ T.DelayButton {
 
             text: control.text
             font: control.font
-            color: control.mirrored ? control.palette.buttonText : control.palette.brightText
+            color: !control.enabled ? Phantom.disabledText(control.palette)
+                 : control.mirrored ? control.palette.buttonText : Phantom.highlightedText(control.palette)
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -65,6 +67,7 @@ T.DelayButton {
         Rectangle {
             width: control.progress * parent.width
             height: parent.height
+            visible: control.progress > 0
 
             radius: 2
             color: Phantom.highlight(control.palette)

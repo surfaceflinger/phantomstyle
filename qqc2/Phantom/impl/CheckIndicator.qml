@@ -40,7 +40,7 @@ Rectangle {
         x: 3
         y: 3
         width: parent.width - 6
-        height: parent.width - 6
+        height: parent.height - 6
         radius: 1
         color: Color.transparent(indicator.checkMarkColor, 160 / 255)
         visible: indicator.control.checkState === Qt.PartiallyChecked

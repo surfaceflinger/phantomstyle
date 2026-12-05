@@ -22,10 +22,12 @@ Rectangle {
     height: control.horizontal ? implicitHeight : control.availableHeight
 
     radius: 2
-    color: Phantom.grooveColor(control.palette)
+    color: groove.control.enabled ? Phantom.grooveColor(groove.control.palette)
+                                  : Phantom.disabledButtonColor(groove.control.palette)
     border.width: 1
-    border.color: Phantom.outline(control.palette)
-    scale: control.horizontal && control.mirrored ? -1 : 1
+    border.color: groove.control.enabled ? Phantom.outline(groove.control.palette)
+                                         : Phantom.disabledOutline(groove.control.palette)
+    scale: groove.control.horizontal && groove.control.mirrored ? -1 : 1
 
     Rectangle {
         x: groove.control.horizontal ? groove.offset * parent.width : 0
@@ -34,8 +36,11 @@ Rectangle {
         height: groove.control.horizontal ? 5 : groove.progress * parent.height - groove.offset * parent.height
 
         radius: 2
-        color: Phantom.highlight(groove.control.palette)
+        color: groove.control.enabled ? Phantom.highlight(groove.control.palette)
+                                      : Phantom.disabledButtonColor(groove.control.palette)
         border.width: 1
-        border.color: Qt.darker(Phantom.highlightedOutline(groove.control.palette), 1.1)
+        border.color: groove.control.enabled
+                      ? Qt.darker(Phantom.highlightedOutline(groove.control.palette), 1.1)
+                      : Phantom.disabledOutline(groove.control.palette)
     }
 }

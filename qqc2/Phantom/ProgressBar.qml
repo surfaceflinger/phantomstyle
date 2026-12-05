@@ -24,11 +24,15 @@ T.ProgressBar {
         Rectangle {
             height: parent.height
             width: (control.indeterminate ? 1.0 : control.position) * parent.width
+            visible: control.indeterminate || control.position > 0
 
-            radius: 2
-            color: Phantom.highlight(control.palette)
+            radius: 0
+            color: control.enabled ? Phantom.highlight(control.palette)
+                                   : Phantom.disabledButtonColor(control.palette)
             border.width: 1
-            border.color: Qt.darker(Phantom.highlightedOutline(control.palette), 1.1)
+            border.color: control.enabled
+                          ? Qt.darker(Phantom.highlightedOutline(control.palette), 1.1)
+                          : Phantom.disabledOutline(control.palette)
         }
 
         Item {
@@ -63,9 +67,10 @@ T.ProgressBar {
         implicitWidth: 120
         implicitHeight: 24
 
-        radius: 2
-        color: control.palette.base
+        radius: 0
+        color: control.enabled ? control.palette.base : control.palette.window
         border.width: 1
-        border.color: Phantom.outline(control.palette)
+        border.color: control.enabled ? Phantom.outline(control.palette)
+                                      : Phantom.disabledOutline(control.palette)
     }
 }

@@ -16,11 +16,14 @@ T.ScrollBar {
 
     padding: 0
     visible: control.policy !== T.ScrollBar.AlwaysOff
-    minimumSize: orientation === Qt.Horizontal ? height / width : width / height
+    minimumSize: control.orientation === Qt.Horizontal
+                 ? (control.width > 0 ? control.height / control.width : 0)
+                 : (control.height > 0 ? control.width / control.height : 0)
 
     contentItem: Rectangle {
         implicitWidth: 8
         implicitHeight: 8
+        visible: control.size < 1.0 || control.policy === T.ScrollBar.AlwaysOn
 
         radius: 2
         color: control.pressed

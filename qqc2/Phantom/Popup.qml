@@ -20,15 +20,15 @@ T.Popup {
 
     background: Rectangle {
         color: control.palette.window
-        border.color: Phantom.highContrast ? control.palette.windowText : control.palette.mid
+        border.color: Phantom.outline(control.palette)
         radius: 2
     }
 
     T.Overlay.modal: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 
     T.Overlay.modeless: Rectangle {
-        color: Phantom.topShadow
+        color: Qt.rgba(0, 0, 0, 18 / 255)
     }
 }

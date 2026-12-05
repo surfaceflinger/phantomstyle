@@ -28,44 +28,31 @@ T.RoundButton {
         display: control.display
 
         icon: control.icon
-        defaultIconColor: control.checked || control.highlighted ? control.palette.brightText
-            : control.flat && !control.down ? (control.visualFocus ? control.palette.highlight
-            : control.palette.windowText) : control.palette.buttonText
+        defaultIconColor: !control.enabled ? Phantom.disabledText(control.palette)
+            : control.flat && !control.down && !control.checked && !control.highlighted
+                ? (control.visualFocus ? control.palette.highlight : control.palette.windowText)
+                : control.palette.buttonText
         text: control.text
         font: control.font
-        color: control.palette.buttonText
+        color: control.enabled ? control.palette.buttonText
+                               : Phantom.disabledText(control.palette)
     }
 
     background: Rectangle {
         implicitWidth: 32
         implicitHeight: 32
-        visible: !control.flat || control.down || control.checked
-
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: control.down || control.checked
-                    ? Phantom.buttonColor(control.palette, control.highlighted, control.down || control.checked, control.enabled && control.hovered)
-                    : Phantom.gradientStart(Phantom.buttonColor(control.palette, control.highlighted, control.down, control.enabled && control.hovered))
-            }
-            GradientStop {
-                position: 1
-                color: control.down || control.checked
-                    ? Phantom.buttonColor(control.palette, control.highlighted, control.down || control.checked, control.enabled && control.hovered)
-                    : Phantom.gradientStop(Phantom.buttonColor(control.palette, control.highlighted, control.down, control.enabled && control.hovered))
-            }
-        }
+        visible: !control.flat || control.down || control.checked || control.highlighted
+            || control.visualFocus || (control.enabled && control.hovered)
 
         radius: control.radius
-        border.color: Phantom.buttonOutline(control.palette, control.highlighted || control.visualFocus, control.enabled)
-
-        Rectangle {
-            x: 1; y: 1
-            width: parent.width - 2
-            height: parent.height - 2
-            border.color: Phantom.innerContrastLine
-            color: "transparent"
-            radius: control.radius
-        }
+        color: control.enabled
+               ? Phantom.buttonColor(control.palette, control.highlighted,
+                                     control.down || control.checked,
+                                     control.enabled && control.hovered)
+               : Phantom.disabledButtonColor(control.palette)
+        border.width: 1
+        border.color: Phantom.buttonOutline(control.palette,
+                                            control.highlighted || control.visualFocus,
+                                            control.enabled)
     }
 }

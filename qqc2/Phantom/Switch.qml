@@ -32,7 +32,7 @@ T.Switch {
 
         text: control.text
         font: control.font
-        color: control.enabled ? control.palette.text : Phantom.disabledText(control.palette)
+        color: control.enabled ? control.palette.windowText : Phantom.disabledText(control.palette)
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
