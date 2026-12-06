@@ -377,7 +377,9 @@ Q_NEVER_INLINE void PhSwatch::loadFromQPalette(const QPalette& pal) {
       Dc::adjustLightness(colors[S_window], isEnabled ? -0.1 : -0.07);
   colors[S_window_specular] =
       isEnabled ? Dc::specularOf(colors[S_window]) : colors[S_window];
-  colors[S_window_divider] = Dc::dividerColor(colors[S_window]);
+  colors[S_window_divider] = isLight
+      ? Dc::dividerColor(colors[S_window])
+      : Dc::adjustLightness(colors[S_window], 0.15);
   colors[S_window_outline_dark_visible] =
       isLight ? colors[S_window_outline]
               : Dc::adjustLightness(colors[S_window], 0.15);
@@ -1674,7 +1676,7 @@ void PhantomStyle::drawPrimitive(PrimitiveElement elem,
       // TODO replace with new code
       const int margin = 6;
       const int offset = r.height() / 2;
-      painter->setPen(QPen(option->palette.window().color().darker(110)));
+      painter->setPen(QPen(swatch.color(S_window_divider)));
       painter->drawLine(r.topLeft().x() + margin, r.topLeft().y() + offset,
                         r.topRight().x() - margin, r.topRight().y() + offset);
       painter->setPen(QPen(option->palette.window().color().lighter(110)));
